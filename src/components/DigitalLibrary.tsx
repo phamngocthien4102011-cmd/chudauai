@@ -1,19 +1,19 @@
 import React, { useState } from 'react';
 import { cn } from '../utils';
-import { Search, Filter, Grid, List as ListIcon, ChevronRight, Info, X } from 'lucide-react';
+import { Search, Filter, Grid, List as ListIcon, ChevronRight, Info, X, ExternalLink } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
 const MOCK_LIBRARY = [
-  { id: 1, title: 'Bình Tỳ Bà Hoa Lam', period: 'Thế kỷ 15', category: 'Bình gốm', image: 'https://picsum.photos/seed/pot1/400/300', desc: 'Họa tiết hoa cúc dây mềm mại, biểu tượng cho sự thanh cao.' },
-  { id: 2, title: 'Đĩa Cổ Vẽ Thiên Nga', period: 'Thế kỷ 16', category: 'Đĩa cổ', image: 'https://picsum.photos/seed/pot2/400/300', desc: 'Hình ảnh thiên nga đang bơi, tượng trưng cho tình yêu và lòng trung thành.' },
-  { id: 3, title: 'Lư Hương Men Ngọc', period: 'Thế kỷ 15', category: 'Đồ thờ', image: 'https://picsum.photos/seed/pot3/400/300', desc: 'Men ngọc đặc trưng, họa tiết rồng phượng tinh xảo.' },
-  { id: 4, title: 'Thố Gốm Hoa Sen', period: 'Thế kỷ 14', category: 'Thố gốm', image: 'https://picsum.photos/seed/pot4/400/300', desc: 'Họa tiết hoa sen cách điệu, mang ý nghĩa tâm linh sâu sắc.' },
-  { id: 5, title: 'Bình Vôi Cổ', period: 'Thế kỷ 17', category: 'Đồ dùng', image: 'https://picsum.photos/seed/pot5/400/300', desc: 'Vật dụng quen thuộc trong đời sống người Việt xưa.' },
-  { id: 6, title: 'Chân Đèn Gốm', period: 'Thế kỷ 16', category: 'Đồ thờ', image: 'https://picsum.photos/seed/pot6/400/300', desc: 'Kỹ thuật đắp nổi hoa văn cực kỳ tinh vi.' },
+  { id: 1, title: 'Cặp Bình Hoa Lam – Tỳ Bà', period: 'Thế kỷ 15', category: 'Bình gốm', image: '/images/artifacts/binh_hoa_lam_tyba.png', desc: 'Tuyệt tác phong thủy mang ý nghĩa Âm Dương hòa hợp, tượng trưng cho hạnh phúc vợ chồng. Bình Hoa Lam mang tính Dương, hình trụ khỏe khoắn; bình Tỳ Bà mang tính Âm, dáng mềm mại. Sản phẩm vẽ thủ công, men tro trấu.', sourceUrl: '' },
+  { id: 2, title: 'Bình Gốm Hoa Lam Vẽ Thiên Nga', period: 'Thế kỷ 15', category: 'Bình gốm', image: '/images/artifacts/binh_thien_nga.png', desc: 'Bảo vật Quốc gia, chiếc bình gốm hoa lam thuộc sưu tập độc bản trong tàu cổ Cù Lao Chàm. Cao 56,5cm, trang trí 7 băng hoa văn với bốn chim Thiên Nga theo chủ đề phi minh túc thực, có nguồn gốc từ lò gốm Chu Đậu.', sourceUrl: 'https://vnmh.com.vn/vi/Articles/1001/28550/bao-vat-quoc-gia-binh-gom-hoa-lam-ve-thien-nga.html' },
+  { id: 3, title: 'Gốm Men Ngọc Việt Nam', period: 'Thế kỷ 13-15', category: 'Đồ thờ', image: '/images/artifacts/gom_men_ngoc.png', desc: 'Dòng gốm men ngọc Việt Nam với bản sắc riêng biệt, phát triển qua các thời Lý, Trần, Lê Sơ. Men ngọc đặc trưng từ các lò gốm Chu Đậu, Hùng Thắng (Hải Dương), thể hiện truyền thống gốm sứ không thể trộn lẫn.', sourceUrl: 'https://baotanglichsuquocgia.vn/vi/Articles/3101/71307/gom-men-ngoc-viet-nam.html' },
+  { id: 4, title: 'Bộ Sưu Tập Hoa Sen Trên Gốm', period: 'Thế kỷ 14', category: 'Thố gốm', image: '/images/artifacts/tho_hoa_sen.png', desc: 'Bộ sưu tập cổ vật có hình hoa sen độc đáo, quý giá. Hoa sen có vai trò đặc biệt cả về tâm linh và văn hóa trong đời sống người Việt, được các nghệ nhân thể hiện tinh tế qua các đồ án trang trí.', sourceUrl: 'https://baotanglichsu.vn/vi/Articles/2001/65584/ngam-bo-suu-tap-hoa-sen-tren-gom-djoc-djao.html' },
+  { id: 5, title: 'Bình Vôi Cổ', period: 'Thế kỷ 17', category: 'Đồ dùng', image: '/images/artifacts/binh_voi_co.png', desc: 'Không đơn thuần là vật chứa vôi phục vụ tập tục ăn trầu, bình vôi trải qua bao đời còn có mối liên hệ khăng khít với truyền thống văn hóa, đặc biệt sự tích trầu cau và tục ăn trầu của người Việt.', sourceUrl: 'https://vietnam.vnanet.vn/vietnamese/tin-tuc/binh-voi-trong-van-hoa-viet-125266.html' },
+  { id: 6, title: 'Bộ Chân Đèn và Lư Hương Thời Mạc', period: 'Thế kỷ 16', category: 'Đồ thờ', image: '/images/artifacts/chan_den_lu_huong.png', desc: 'Bảo vật Quốc gia, niên đại 1590, nguyên vẹn và duy nhất. Hoa văn tinh xảo với phong cách bổ ô đắp nổi để mộc, kết hợp vẽ lam dưới men đặc trưng gốm sứ thời Mạc. Do thợ gốm Bát Tràng chế tạo.', sourceUrl: 'https://www.vietnamplus.vn/can-canh-bao-vat-quoc-gia-bo-chan-den-va-lu-huong-gom-men-thoi-mac-post952149.vnp' },
 ];
 
-const CATEGORIES = ['Tất cả', 'Bình gốm', 'Đĩa cổ', 'Đồ thờ', 'Thố gốm', 'Đồ dùng'];
-const PERIODS = ['Tất cả', 'Thế kỷ 14', 'Thế kỷ 15', 'Thế kỷ 16', 'Thế kỷ 17'];
+const CATEGORIES = ['Tất cả', 'Bình gốm', 'Đồ thờ', 'Thố gốm', 'Đồ dùng'];
+const PERIODS = ['Tất cả', 'Thế kỷ 13-15', 'Thế kỷ 14', 'Thế kỷ 15', 'Thế kỷ 16', 'Thế kỷ 17'];
 
 export default function DigitalLibrary() {
   const [search, setSearch] = useState('');
@@ -246,9 +246,20 @@ export default function DigitalLibrary() {
                   <span className="px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-xs font-bold">{selectedItem.period}</span>
                 </div>
                 <p className="text-slate-600 leading-relaxed text-lg">{selectedItem.desc}</p>
-                <div className="pt-4 border-t text-xs text-slate-400">
+                <div className="pt-4 border-t text-xs text-slate-400 space-y-1">
                   <p>📍 Nguồn gốc: Làng gốm Chu Đậu, Hải Dương</p>
                   <p>🏛️ Thuộc bộ sưu tập: Di sản gốm Chu Đậu</p>
+                  {selectedItem.sourceUrl && (
+                    <a
+                      href={selectedItem.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 mt-3 px-4 py-2 bg-emerald-50 text-emerald-700 rounded-xl text-sm font-semibold hover:bg-emerald-100 transition-colors"
+                    >
+                      <ExternalLink className="w-4 h-4" />
+                      Xem bài viết gốc
+                    </a>
+                  )}
                 </div>
               </div>
             </motion.div>
